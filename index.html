@@ -113,6 +113,9 @@ input:focus,select:focus,textarea:focus{border-color:#7fd0ff;outline:none}
 textarea{min-height:120px;resize:vertical}
 #ok{display:none;background:#2a9df41f;border:1px solid #2a9df455;border-radius:14px;padding:16px;font-size:15px}
 #ok.show{display:block}
+#ok.done{background:#1f9d5a26;border-color:#3ccf7f88}
+#ok .sent{display:block;font:700 24px/1.2 Sora,sans-serif;color:#5be39a;margin-bottom:6px}
+.btn.okb{background:#22a861;opacity:1;cursor:default}
 footer{background:#050f19;color:#9fb6cc;padding:36px max(5vw,18px)}
 .fgrid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}footer nav a{text-decoration:none;padding:6px 0}
@@ -372,10 +375,10 @@ const f=document.getElementById('f'),ok=document.getElementById('ok'),btn=f.quer
 f.addEventListener('submit',async e=>{
   e.preventDefault();
   const v=id=>document.getElementById(id).value.trim();
-  ok.textContent='';ok.classList.add('show');
+  ok.textContent='';ok.classList.remove('done');ok.classList.add('show');
   if(!v('nom')||!v('tel')){ok.textContent='Merci d\'indiquer au moins votre nom et votre téléphone.';return}
   if(v('hp'))return;
-  btn.disabled=true;btn.textContent='Envoi en cours…';
+  btn.disabled=true;btn.textContent='Envoi en cours…';ok.classList.remove('done');let sent=false;
   const data={Nom:v('nom'),'Téléphone':v('tel'),'E-mail':v('mail'),Ville:v('ville'),Projet:v('type'),Message:v('msg'),
     _subject:'Nouvelle demande site SPS – '+v('type')+' – '+v('nom'),_template:'table',_captcha:'false'};
   if(v('mail'))data._replyto=v('mail');
@@ -383,11 +386,11 @@ f.addEventListener('submit',async e=>{
     const r=await fetch('https://formsubmit.co/ajax/solutionplomberieservice@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||String(j.success)==='false')throw new Error(j.message||'erreur');
-    ok.textContent='Merci, votre demande a bien été envoyée ! Vincent vous recontacte rapidement. En cas d\'urgence, appelez le 06 21 19 36 98.';
-    f.reset();
+    ok.innerHTML='<strong class="sent">✓ Demande envoyée</strong>Merci ! Vincent vous recontacte rapidement. En cas d\'urgence, appelez le 06 21 19 36 98.';
+    ok.classList.add('done');f.reset();sent=true;
   }catch(err){
     ok.textContent='Désolé, l\'envoi n\'a pas fonctionné. Appelez directement le 06 21 19 36 98 ou écrivez à solutionplomberieservice@gmail.com.';
-  }finally{btn.disabled=false;btn.textContent='Envoyer ma demande'}
+  }finally{if(sent){btn.textContent='✓ Demande envoyée';btn.classList.add('okb');setTimeout(()=>{btn.disabled=false;btn.textContent='Envoyer ma demande';btn.classList.remove('okb')},6000)}else{btn.disabled=false;btn.textContent='Envoyer ma demande'}}
 });
 }
 </script>
