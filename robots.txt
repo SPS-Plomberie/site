@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sps-plomberie.vercel.app/sitemap.xml
