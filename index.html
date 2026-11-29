@@ -29,7 +29,7 @@
 --line:light-dark(#e1e9f0,#1c2e40);--blue:#2a9df4;--navy:#071a2c;--tint:light-dark(#eaf4fc,#11263a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Sora,system-ui,sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
 h1{font-size:clamp(38px,5.6vw,64px)}h2{font-size:clamp(30px,3.8vw,44px)}h3{font-size:22px}
@@ -41,6 +41,15 @@ p{margin:0}a{color:inherit}
 .btn.ghost{background:#ffffff14;color:#fff;border:1px solid #ffffff33}
 .btn:hover{transform:translateY(-2px)}
 :focus-visible{outline:3px solid #7fd0ff;outline-offset:3px}
+/* barre urgence */
+.top{background:var(--blue);color:#fff;font-weight:700;font-size:15px}
+.top .in{max-width:1340px;margin:0 auto;padding:6px max(5vw,18px);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 22px;text-align:center}
+.top a{text-decoration:none;display:inline-flex;align-items:center;gap:7px;min-height:34px;white-space:nowrap}
+.top a:hover{text-decoration:underline}
+.top svg{width:17px;height:17px;flex:none}
+.top .urg{background:#fff;color:#0b2a45;border-radius:999px;padding:2px 10px;font-size:13px}
+.top .tel{font-size:17px}
+@media(max-width:600px){.top .mailt span{font-size:13.5px}}
 /* nav */
 header{position:sticky;top:0;z-index:10;background:#071a2ce6;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff14}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,18px);max-width:1340px;margin:0 auto;flex-wrap:wrap}
@@ -123,7 +132,13 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}footer nav a{text-decoration
   <radialGradient id="gGlow"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></radialGradient>
 </defs></svg>
 
-<header><div class="nav">
+<header>
+<div class="top"><div class="in">
+  <span class="urg">Urgence &amp; dépannage</span>
+  <a class="tel" href="tel:+33621193698"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>06 21 19 36 98</a>
+  <a class="mailt" href="mailto:solutionplomberieservice@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>solutionplomberieservice@gmail.com</span></a>
+</div></div>
+<div class="nav">
   <a class="logo" href="#accueil" aria-label="SPS accueil"><img src="logo.png" alt="SPS – Solution Plomberie Service"></a>
   <nav class="links">
     <a href="#services">Services</a><a href="#cle-en-main">Clé en main</a><a href="#contact">Contact</a>
@@ -138,7 +153,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}footer nav a{text-decoration
     <span class="tag">Plomberie · Chauffage · Rénovation</span>
     <h1>Salle de bain et cuisine, clé en main.</h1>
     <p class="lead">SPS – Solution Plomberie Service conçoit et réalise votre projet de A à Z, au Perreux-sur-Marne et dans toute l'Île-de-France. Plomberie, chauffage, carrelage, finitions : un seul interlocuteur jusqu'à la remise des clés.</p>
-    <div class="cta"><a class="btn pri" href="#contact">Demander un devis gratuit</a><a class="btn ghost" href="#services">Découvrir nos services</a></div>
+    <div class="cta"><a class="btn pri" href="#contact">Demander un devis gratuit</a><a class="btn ghost" href="tel:+33621193698">Appeler : 06 21 19 36 98</a></div>
     <ul class="checks"><li>Devis gratuit et détaillé</li><li>Un seul interlocuteur</li><li>Chantier propre</li></ul>
   </div>
   <svg class="iso" id="sBath" viewBox="0 0 640 580" data-o="320,310" role="img" aria-label="Salle de bain moderne en 3D : baignoire îlot, douche à l'italienne, vasque suspendue"></svg>
