@@ -39,7 +39,7 @@ p{margin:0}a{color:inherit}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border-radius:14px;font:700 16px Manrope,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
 .btn.pri{background:var(--blue);color:#fff;box-shadow:0 10px 30px -10px #2a9df4aa}
 .btn.ghost{background:#ffffff14;color:#fff;border:1px solid #ffffff33}
-.btn:hover{transform:translateY(-2px)}
+.btn:hover{transform:translateY(-2px)}.btn:disabled{opacity:.6;cursor:wait;transform:none}
 :focus-visible{outline:3px solid #7fd0ff;outline-offset:3px}
 /* barre urgence */
 .top{background:var(--blue);color:#fff;font-weight:700;font-size:15px}
@@ -103,7 +103,7 @@ svg.iso{width:100%;height:auto;display:block;overflow:visible}
 .coord a,.coord span{font-size:20px;font-weight:700;text-decoration:none;white-space:nowrap}
 .coord small{display:block;color:#9fb6cc;font-size:14px;font-weight:500}
 .coord .mail,.coord .addr{white-space:normal;overflow-wrap:anywhere}.coord .mail{font-size:clamp(15px,4.2vw,20px)}
-form{background:#ffffff0d;border:1px solid #ffffff22;border-radius:26px;padding:clamp(20px,3vw,32px);display:grid;gap:16px;backdrop-filter:blur(6px)}
+form{position:relative;background:#ffffff0d;border:1px solid #ffffff22;border-radius:26px;padding:clamp(20px,3vw,32px);display:grid;gap:16px;backdrop-filter:blur(6px)}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
 label{display:grid;gap:6px;font-weight:600;font-size:15px;color:#dbe8f4}
 input,select,textarea{font:16px Manrope,sans-serif;color:#fff;background:#071a2c99;border:1.5px solid #ffffff2a;border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
@@ -238,6 +238,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}footer nav a{text-decoration
       <select id="type"><option>Salle de bain clé en main</option><option>Cuisine clé en main</option><option>Plomberie</option><option>Chauffage</option><option>Dépannage urgent</option><option>Autre</option></select>
     </label>
     <label>Message<textarea id="msg" placeholder="Ex. : remplacer ma baignoire par une douche à l'italienne, pièce de 6 m²…"></textarea></label>
+    <input id="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <button class="btn pri" type="submit">Envoyer ma demande</button>
     <div id="ok" role="status" aria-live="polite"></div>
   </form>
@@ -367,17 +368,26 @@ iso('sPlomb',b=>{
 });
 
 document.getElementById('y').textContent=new Date().getFullYear();
-const f=document.getElementById('f'),ok=document.getElementById('ok');
-f.addEventListener('submit',e=>{
+const f=document.getElementById('f'),ok=document.getElementById('ok'),btn=f.querySelector('button[type=submit]');
+f.addEventListener('submit',async e=>{
   e.preventDefault();
   const v=id=>document.getElementById(id).value.trim();
   ok.textContent='';ok.classList.add('show');
   if(!v('nom')||!v('tel')){ok.textContent='Merci d\'indiquer au moins votre nom et votre téléphone.';return}
-  const body=`Nom : ${v('nom')}\nTéléphone : ${v('tel')}\nE-mail : ${v('mail')}\nVille : ${v('ville')}\nProjet : ${v('type')}\n\n${v('msg')}`;
-  const p=document.createElement('p');p.textContent='Merci ! Votre demande est prête. Si votre messagerie ne s\'ouvre pas, appelez le 06 21 19 36 98 ou écrivez à solutionplomberieservice@gmail.com.';
-  const a=document.createElement('a');a.className='btn pri';a.style.marginTop='12px';a.textContent='Ouvrir ma messagerie';
-  a.href='mailto:solutionplomberieservice@gmail.com?subject='+encodeURIComponent('Demande de devis – '+v('type'))+'&body='+encodeURIComponent(body);
-  ok.append(p,a);
+  if(v('hp'))return;
+  btn.disabled=true;btn.textContent='Envoi en cours…';
+  const data={Nom:v('nom'),'Téléphone':v('tel'),'E-mail':v('mail'),Ville:v('ville'),Projet:v('type'),Message:v('msg'),
+    _subject:'Nouvelle demande site SPS – '+v('type')+' – '+v('nom'),_template:'table',_captcha:'false'};
+  if(v('mail'))data._replyto=v('mail');
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/solutionplomberieservice@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||String(j.success)==='false')throw new Error(j.message||'erreur');
+    ok.textContent='Merci, votre demande a bien été envoyée ! Vincent vous recontacte rapidement. En cas d\'urgence, appelez le 06 21 19 36 98.';
+    f.reset();
+  }catch(err){
+    ok.textContent='Désolé, l\'envoi n\'a pas fonctionné. Appelez directement le 06 21 19 36 98 ou écrivez à solutionplomberieservice@gmail.com.';
+  }finally{btn.disabled=false;btn.textContent='Envoyer ma demande'}
 });
 }
 </script>
