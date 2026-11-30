@@ -143,3 +143,11 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}footer nav a{text-decoration
  .links .btn{display:none}
  .svc,.reno,.tips{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.svc,.reno,.tips{grid-template-columns:minmax(0,1fr)}}
+
+/* photos de réalisations */
+.photo{margin:0;border-radius:24px;overflow:hidden;background:#0b2a45;box-shadow:0 30px 60px -30px #000c;border:1px solid #ffffff22}
+.photo img{display:block;width:100%;height:clamp(340px,62vh,600px);object-fit:cover}
+.photo figcaption{padding:10px 16px;font-size:14px;color:#c3d6e8}
+.reno .art.ph{padding:0;overflow:hidden}
+.reno .art.ph img{display:block;width:100%;height:280px;object-fit:cover;border-radius:16px}
+.reno .art.ph img[src*="salle"]{object-position:center 55%}
